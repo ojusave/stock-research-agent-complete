@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: stock-research-agent-complete
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: RESEARCH_DELAY_MS
+        value: "8000"
+      - key: RENDER_API_KEY
+        sync: false
+      - key: WORKFLOW_SERVICE_SLUG
+        sync: false
