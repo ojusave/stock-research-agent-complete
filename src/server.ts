@@ -57,6 +57,7 @@ app.get("/api/research/:taskRunId", async (req, res) => {
     if (details.status === "completed") {
       res.json({
         status: details.status,
+        startedAt: details.startedAt ?? null,
         memo: details.results?.[0] ?? null,
       })
       return
@@ -65,12 +66,16 @@ app.get("/api/research/:taskRunId", async (req, res) => {
     if (details.status === "failed" || details.status === "canceled") {
       res.status(500).json({
         status: details.status,
+        startedAt: details.startedAt ?? null,
         error: details.error ?? "Research failed",
       })
       return
     }
 
-    res.json({ status: details.status })
+    res.json({
+      status: details.status,
+      startedAt: details.startedAt ?? null,
+    })
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to load research"
     res.status(500).json({ error: message })
